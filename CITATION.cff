@@ -5,7 +5,7 @@ abstract: "The Cris Walk is a branching propagation analysis discipline for AI-a
 authors:
   - family-names: Gobel
     given-names: David
-version: "1.0.0"
+version: "1.1.0"
 doi: 10.5281/zenodo.24667346
 date-released: "2026-11-29"
 repository-code: "https://github.com/davidgobel-rgbd/cris-walk"

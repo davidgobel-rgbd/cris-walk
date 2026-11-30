@@ -105,6 +105,49 @@ Then we ran the live test—and watched the Cris Walk pay for itself in real tim
 
 The hostile review kept the system from failing loudly. The Cris Walk kept it from failing silently—and left the machine intact when reality pushed back.
 
+Even more telling: when we turned around and ran a **Code Cris Walk** to fix the two defects that stress test surfaced, the walk caught a quiet cross-surface bug that *none* of our headless batch tests could ever see. When a clinician approved a transcript in the browser, the browser's payload omitted the server's per-segment clinical weights—silently wiping them on overwrite and starving downstream extraction of 80–95% of the visit. Walking our *own* patch before re-running then caught two more quiet hazards (a double-`{` JSON prefill edge case and a diarizer timeline that could leak across visits on an exception). On the live re-run, both failing clips went from empty or severely truncated notes to full clinical extraction and clean speaker separation in under a third of the prior Pass 2 time.
+
+---
+
+## What Is a Cris Walk Actually Worth? (Conservative Accounting)
+
+Anyone selling a new engineering discipline owes you honest math, not hand-waving.
+
+The economics of a Cris Walk come down to one plain formula:
+
+> **Net Value = Σ (Probability a Silent Bug Escapes × Cost to Fix It Downstream) − Cost of the Walk**
+
+A Cris Walk is cheap: **2 to 10 minutes** of wall time and roughly **$0.50 to $3.00** in model tokens. What it catches is expensive: second- and third-order *silent* propagation failures—the kind that pass unit tests, look green in the UI, and only surface days or weeks later in front of a real user.
+
+Rather than guess, I audited the git and comment fossil record of **Shadow**—the 62,597-line, three-file clinical system (`shadow-speech18.py`, `shadow18.html`, `shadow_db.py`) where the Cris Walk grew up:
+* **Automated proof surface:** 64 test files, 1,244 test functions (1,276 passing cases).
+* **Audit footprint:** 104 commits (65 explicitly audit, fix, or hardening commits, running up to 13 rounds on load-bearing crypto and export seams).
+* **Tagged failure classes:** 17 distinct Cris Walk failure categories (`CW-PHI`, `CW-TIME`, `CW-OWNER`, `CW-SEAM`, `CW-SURFACE`, `CW-RACE`, `CW-ATOMIC`, `CW-RETRY`, and nine others) stamped **189 times** across code and tests.
+* **Explicitly numbered pre-release catches:** **48** documented catches (44 individually numbered `QFIX`/`FWFIX` audit findings plus 4 silent propagation bugs caught in the live stress test and follow-up hardening). Dozens of earlier unnumbered session catches are excluded on purpose to keep this a strict lower bound.
+
+If you assign **realistic, conservative** downstream hours—what it actually takes to notice a *silent* bug in production, reproduce it, trace the root cause across layers, patch it, and re-verify—the lower-bound accounting for those 48 catches looks like this:
+
+| Severity Tier | Documented Catches | Conservative Downstream Cost / Bug | Hours Avoided |
+|---|---:|---:|---:|
+| **Critical / PHI / Crypto / Silent Data Loss** (e.g., `QFIX-C1`, `FWFIX-*`, browser round-trip weight wipe) | 13 | 12–24 hrs | 156–312 hrs |
+| **High** (e.g., `QFIX-H*`, MLX Pass 2 `<think>` exhaustion, single-chunk diarization collapse) | 12 | 6–12 hrs | 72–144 hrs |
+| **Medium** (e.g., `QFIX-M*`, hardcoded WS/CSP port pin, prefill & cleanup guards) | 13 | 2–4 hrs | 26–52 hrs |
+| **Low** (`QFIX-LOW*`) | 10 | 1–2 hrs | 10–20 hrs |
+| **Strict Lower Bound (48 numbered catches only)** | **48** | — | **264–528 hrs** |
+
+Subtract the roughly **30–50 hours** spent running the walks themselves (and roughly **$200–$400** in total LLM token spend across those passes), and you are left with **~220 to 480 net engineering hours saved**—roughly **6 to 12 engineering weeks** on one project.
+
+At a realistic **$125–$200/hr** fully loaded senior engineering rate (plug in your own rate if yours is higher or lower):
+* **Direct avoided rework:** **~$27,500 – $96,000** (conservative floor, numbered catches only)
+* **Net return on engineering time:** **~5× – 10×**
+* **Return on token spend:** **~70× – 250×**
+
+And that deliberately leaves **two larger effects unpriced** because they are harder to put a clean number on:
+1. **Regulated-domain tail risk.** In a live medical clinic, shipping a silent bug that drops 80% of a visit's transcript—or ships unreadable encrypted exports—isn't just a 12-hour bug ticket. It costs clinician trust and potentially triggers a compliance incident.
+2. **The survival threshold.** Without a propagation discipline, a solo non-career-engineer building a 62,600-line encrypted clinical system doesn't just move slower—the Jenga tower collapses into endless regression whack-a-mole before it (n)ever ships.
+
+*Methodological note: These numbers are an observational lower bound from one production codebase, not a controlled multi-team benchmark. Treat the table as a template—substitute your own team's hourly rate and escape assumptions to see whether the steering wheel pays for itself on your stack.*
+
 ---
 
 ## Copy-Paste the Steering Wheel
@@ -117,4 +160,4 @@ For the standalone, drop-in agent prompt (ready for `CLAUDE.md`, `.cursorrules`,
 
 If you adopt, adapt, or reference the **Cris Walk** in your engineering workflow, documentation, or publications, please cite it using the metadata in [`CITATION.cff`](CITATION.cff):
 
-> Gobel, D. (2026). *The Cris Walk: Survival Driving in an AI Formula 1 Car* (Version 1.0.0). Originated April 2026. https://doi.org/10.5281/zenodo.24667346
+> Gobel, D. (2026). *The Cris Walk: Survival Driving in an AI Formula 1 Car* (Version 1.1.0). Originated April 2026. https://doi.org/10.5281/zenodo.24667346
