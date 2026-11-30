@@ -101,7 +101,7 @@ Then we ran a **Plan Cris Walk** (wide radius) on the hardened test harness befo
 Then we ran the live test—and watched the Cris Walk pay for itself in real time:
 * **The audio guard triggered on Clip 1:** On the very first attempt, a Chrome DevTools WebSocket keepalive timeout hit mid-clip. Instead of stranding the Mac on a dead virtual mic, the OS-level audio guard caught the crash and cleanly restored the MacBook Pro microphone on the first try.
 * **The ground-truth gate was immediately vindicated:** Across all five live encounters, Shadow's local ASR decisively beat YouTube's auto-captions on clinical terminology—transcribing *"petechial bruising"* where YouTube had *"peal bruising"*, *"somnambulism"* vs. *"sub nulis"*, and *"Glands normal"* vs. *"bland's normal"*.
-* **Clean isolation, real signal:** All 5 of 5 encounters sealed cleanly into AES-256-GCM encrypted vaults with zero browser console errors, zero lingering sandbox processes, and a strictly verified, untouched production app. More importantly, because the harness didn't fail silently, it surfaced two real, actionable product defects: single-chunk diarization collapse when no clinician voiceprint is enrolled, and a router/JSON-parse fallback on banter-heavy visits that silently degraded one note to an empty template.
+* **Clean isolation, real signal:** All 5 of 5 encounters sealed cleanly into AES-256-GCM encrypted vaults with zero browser console errors, zero lingering sandbox processes, and a strictly verified, untouched installed app. More importantly, because the harness didn't fail silently, it surfaced two real, actionable product defects: single-chunk diarization collapse when no clinician voiceprint is enrolled, and a router/JSON-parse fallback on banter-heavy visits that silently degraded one note to an empty template.
 
 The hostile review kept the system from failing loudly. The Cris Walk kept it from failing silently—and left the machine intact when reality pushed back.
 
@@ -146,7 +146,22 @@ And that deliberately leaves **two larger effects unpriced** because they are ha
 1. **Regulated-domain tail risk.** In a live medical clinic, shipping a silent bug that drops 80% of a visit's transcript—or ships unreadable encrypted exports—isn't just a 12-hour bug ticket. It costs clinician trust and potentially triggers a compliance incident.
 2. **The survival threshold.** Without a propagation discipline, a solo non-career-engineer building a 62,600-line encrypted clinical system doesn't just move slower—the Jenga tower collapses into endless regression whack-a-mole before it (n)ever ships.
 
-*Methodological note: These numbers are an observational lower bound from one production codebase, not a controlled multi-team benchmark. Treat the table as a template—substitute your own team's hourly rate and escape assumptions to see whether the steering wheel pays for itself on your stack.*
+*Methodological note: These numbers are an observational lower bound from one pre-release codebase, not a controlled multi-team benchmark. Treat the table as a template—substitute your own team's hourly rate and escape assumptions to see whether the steering wheel pays for itself on your stack.*
+
+---
+
+## "You Got Me..." (Anticipating the Pushback)
+
+Before anyone has to type the obvious objections, let's put three of them right on the table:
+
+* **"Congrats, you reinvented FMEA / Fault Tree Analysis / threat modeling with a Nicolas Cage movie name."**  
+  Guilty as charged on the lineage. Failure Mode & Effects Analysis and fault trees have existed for decades—and almost nobody ran them 4–8 hops deep on routine commits because human teams hit cognitive fatigue by level two and reserve that rigor for quarterly aerospace or nuclear reviews. **LLM automation is what finally makes deep, routine propagation auditing practicable**—2 to 10 minutes and a couple of dollars per run instead of days of committee time. What the Cris Walk adds are the guardrails that make automated propagation actually *work* on LLMs: explicit Depth and Radius knobs to defeat keyhole diff reviews, evidence-only pruning to kill hallucinated edge cases, cross-model separation, and a three-pass stopping rule to prevent token churn.
+
+* **"Closed-source math—how can anyone verify 48 catches and $27.5k–$96k on a private repo?"**  
+  You can't inspect Shadow's repo—it is a private, pre-release clinical documentation system (not yet in live clinical use). That's why the accounting above is framed explicitly as an observational lower-bound template from one codebase, not a controlled benchmark. Don't take my dollar range on faith: grab [`CRIS_WALK.md`](CRIS_WALK.md), run it on one gnarly PR in your own repo, and see what falls out.
+
+* **"Wait—a 'sometime software designer' built a 62,597-line medical app in *three giant files*?"**  
+  Two fair hits in one sentence. First, Shadow is **pre-release** precisely because I refuse to put AI-accelerated software anywhere near a live clinic without relentless propagation auditing and isolated hardware stress testing. Second, yes, a three-file core is unconventional—it grew out of fast solo iteration (zero import-maze sprawl, easy targeted grepping), and it is *exactly* the kind of AI-built Jenga tower that forced this survival discipline into existence.
 
 ---
 
