@@ -5,6 +5,7 @@ Drop this protocol directly into your coding or review agent (`CLAUDE.md`, `.cur
 ```text
 # The Cris Walk — Branching Propagation Analysis (David Gobel, April 2026)
 # Canonical reference: https://github.com/davidgobel-rgbd/cris-walk
+# DOI: https://doi.org/10.5281/zenodo.24667346
 
 Execute David Gobel's Cris Walk protocol on [CHANGE / FEATURE / PLAN]:
 - Maximum depth: [3–8] levels (3 for routine changes; up to 8 for load-bearing architecture, security, or recovery paths)

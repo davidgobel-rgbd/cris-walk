@@ -4,8 +4,7 @@
 *Originated April 2026 · Published November 2026*  
 *License: [CC-BY-4.0](LICENSE) · Drop-in Agent Protocol: [`CRIS_WALK.md`](CRIS_WALK.md)*
 
-<!-- Once Zenodo mints your DOI, uncomment and replace the badge below with your Zenodo Concept DOI -->
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667346.svg)](https://doi.org/10.5281/zenodo.24667346)
 
 ---
 
@@ -118,4 +117,4 @@ For the standalone, drop-in agent prompt (ready for `CLAUDE.md`, `.cursorrules`,
 
 If you adopt, adapt, or reference the **Cris Walk** in your engineering workflow, documentation, or publications, please cite it using the metadata in [`CITATION.cff`](CITATION.cff):
 
-> Gobel, D. (2026). *The Cris Walk: Survival Driving in an AI Formula 1 Car* (Version 1.0.0). Originated April 2026.
+> Gobel, D. (2026). *The Cris Walk: Survival Driving in an AI Formula 1 Car* (Version 1.0.0). Originated April 2026. https://doi.org/10.5281/zenodo.24667346
