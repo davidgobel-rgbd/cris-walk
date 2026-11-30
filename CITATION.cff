@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or reference the Cris Walk methodology, please cite it using the metadata from this file."
+title: "The Cris Walk: Survival Driving in an AI Formula 1 Car"
+abstract: "The Cris Walk is a branching propagation analysis discipline for AI-assisted software engineering, originated by David Gobel in April 2026. Governed by the question 'If this is true, what else must now be true—and where can that truth become false, stale, misinterpreted, or dangerous?', it pairs configurable depth (up to 8 levels) and radius of examination (tight, medium, wide) with evidence-only branching, cross-model separation, and a three-pass stopping discipline."
+authors:
+  - family-names: Gobel
+    given-names: David
+version: "1.0.0"
+date-released: "2026-11-29"
+repository-code: "https://github.com/davidgobel-rgbd/cris-walk"
+license: CC-BY-4.0
+keywords:
+  - Cris Walk
+  - propagation analysis
+  - AI-assisted software engineering
+  - code review
+  - software reliability
+  - adversarial review
