@@ -6,6 +6,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667346.svg)](https://doi.org/10.5281/zenodo.24667346)
 
+![The Cris Walk in action: a Code Cris Walk (depth 4, medium radius) on the Shadow audio and MLX pipeline](assets/cris-walk-demo.gif)
+
+*An 18-second walkthrough of a real Code Cris Walk on the Shadow pipeline: fan out, hard-prune, verify the survival path. [Full-quality MP4](assets/cris-walk-demo.mp4).*
+
 ---
 
 I am a sometime software designer, not a career systems engineer. Then AI put me in the driver's seat.
